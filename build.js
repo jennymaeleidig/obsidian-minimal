@@ -47,8 +47,9 @@ function build() {
 	const pluginCompat = fs.readFileSync(PLUGIN_COMPAT, 'utf8');
 	const styleSettings = fs.readFileSync(STYLE_SETTINGS, 'utf8');
 
-	const themeCss = [license, expanded, pluginCompat, styleSettings].join('\n');
-	const minimalCss = [license, expanded, pluginCompat, styleSettings].join('\n');
+	const normalizeEol = (text) => text.replace(/\r?\n/g, '\r\n');
+	const themeCss = normalizeEol([license, expanded, pluginCompat, styleSettings].join('\n'));
+	const minimalCss = normalizeEol([license, expanded, pluginCompat, styleSettings].join('\n'));
 
 	fs.writeFileSync(path.join(__dirname, 'theme.css'), themeCss);
 	fs.writeFileSync(path.join(__dirname, 'Minimal.css'), minimalCss);
