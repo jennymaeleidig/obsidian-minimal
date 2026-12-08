@@ -47,18 +47,18 @@ function build() {
 	const pluginCompat = fs.readFileSync(PLUGIN_COMPAT, 'utf8');
 	const styleSettings = fs.readFileSync(STYLE_SETTINGS, 'utf8');
 
-	const normalizeEol = (text) => text.replace(/\r?\n/g, '\r\n');
-	const themeCss = normalizeEol([license, expanded, pluginCompat, styleSettings].join('\n'));
-	const minimalCss = normalizeEol([license, expanded, pluginCompat, styleSettings].join('\n'));
+	const normalizeEol = (text) => text.replace(/\r\n|\r|\n/g, '\r\n');
+	const css = normalizeEol([license, expanded, pluginCompat, styleSettings].join('\n'))
+		.replace(/(\r\n)+$/, '') + '\r\n';
 
-	fs.writeFileSync(path.join(__dirname, 'theme.css'), themeCss);
-	fs.writeFileSync(path.join(__dirname, 'Minimal.css'), minimalCss);
+	fs.writeFileSync(path.join(__dirname, 'theme.css'), css);
+	fs.writeFileSync(path.join(__dirname, 'Minimal.css'), css);
 
 	if (process.env.OBSIDIAN_PATH && process.env.HOME) {
 		const dest = path.join(process.env.HOME, process.env.OBSIDIAN_PATH, 'theme.css');
 		try {
 			fs.mkdirSync(path.dirname(dest), { recursive: true });
-			fs.writeFileSync(dest, themeCss);
+			fs.writeFileSync(dest, css);
 		} catch (e) {
 			console.warn(`Skipped vault copy: ${e.message}`);
 		}
