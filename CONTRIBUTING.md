@@ -31,3 +31,7 @@ The documentation site at [minimal.guide](https://minimal.guide) is published fr
 ## Questions
 
 Join the [Minimal channel](https://discord.com/channels/686053708261228577/931008597557649410) on the official [Obsidian Discord](https://discord.gg/veuWUTm).
+
+## Generated theme files
+
+`src/scss/color-schemes/monokai-pro.scss` is generated from the shared Monokai Pro palette in the dotfiles repo (`tools/themes/monokai-pro/`). Do not edit it by hand; regenerate it with `render.py --obsidian <path>` and rebuild. The `-ce` class suffix is historical; the palette is the official Monokai Pro.
